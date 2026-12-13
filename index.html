@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Target Rewards Program — $500 Digital Reward</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #FFFFFF;
+      --bg-secondary: #F8F8F8;
+      --target-red: #CC0000;
+      --target-red-dark: #A30000;
+      --ink-black: #1A1A1A;
+      --ink-muted: #666666;
+      --border-light: #E8E8E8;
+      --verified-emerald: #1B6B46;
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #F2F2F2;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-primary);
+      color: var(--ink-black);
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: 104px;
+      border-left: 1px solid var(--border-light);
+      border-right: 1px solid var(--border-light);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .brand-header {
+      text-align: center;
+      padding: 26px 20px 20px;
+      border-bottom: 1px solid var(--border-light);
+      background: var(--bg-primary);
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--target-red);
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 30px 22px 26px;
+      text-align: center;
+    }
+
+    .divider-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .divider-ornament .line {
+      width: 44px;
+      height: 1.5px;
+      background-color: var(--border-light);
+    }
+
+    .divider-ornament .diamond {
+      width: 7px;
+      height: 7px;
+      background-color: var(--target-red);
+      transform: rotate(45deg);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: 40px;
+      line-height: 1.08;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-black);
+      margin-bottom: 14px;
+    }
+
+    .hero-title .italic-accent {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--target-red);
+    }
+
+    .hero-subtitle {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      font-weight: 500;
+      margin-bottom: 26px;
+    }
+
+    .hero-subtitle strong {
+      color: var(--ink-black);
+      font-weight: 700;
+    }
+
+    /* Digital Reward Card — Target Signature Red */
+    .reward-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.62 / 1;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #E60000 0%, #CC0000 50%, #990000 100%);
+      border: 1px solid #B30000;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      overflow: hidden;
+      box-shadow: 0 18px 36px -14px rgba(204, 0, 0, 0.45);
+    }
+
+    .reward-card::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 11px;
+      pointer-events: none;
+    }
+
+    .reward-card::after {
+      content: "";
+      position: absolute;
+      top: -35%;
+      right: -25%;
+      width: 105%;
+      height: 105%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 45%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-brand {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: #FFFFFF;
+      text-transform: uppercase;
+    }
+
+    .card-badge {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: rgba(255, 255, 255, 0.88);
+      text-transform: uppercase;
+      text-align: right;
+      line-height: 1.4;
+    }
+
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-value-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: rgba(255, 255, 255, 0.82);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .card-amount {
+      font-family: var(--font-display);
+      color: #FFFFFF;
+      line-height: 1;
+      display: flex;
+      align-items: baseline;
+    }
+
+    .card-amount .currency {
+      font-size: 22px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-right: 3px;
+      align-self: flex-start;
+      margin-top: 4px;
+      opacity: 0.92;
+    }
+
+    .card-amount .whole {
+      font-size: 46px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .card-amount .cents {
+      font-size: 20px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.85);
+      margin-left: 2px;
+    }
+
+    .card-sparkle {
+      color: #FFFFFF;
+      font-size: 15px;
+      line-height: 1;
+      opacity: 0.9;
+    }
+
+    /* Steps Section */
+    .steps-section {
+      padding: 8px 22px 24px;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .step-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .step-number {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: var(--target-red);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-text {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink-black);
+      line-height: 1.35;
+    }
+
+    /* Primary Inline CTA */
+    .cta-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      height: 54px;
+      background-color: var(--target-red);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border-radius: 10px;
+      box-shadow: 0 10px 22px -8px rgba(204, 0, 0, 0.45);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .cta-primary:active {
+      background-color: var(--target-red-dark);
+      transform: scale(0.99);
+    }
+
+    /* Reviews Section */
+    .reviews-section {
+      padding: 28px 22px 16px;
+      border-top: 1px solid var(--border-light);
+      margin-top: 12px;
+    }
+
+    .reviews-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .reviews-kicker {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      color: var(--target-red);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .reviews-title {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--ink-black);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .reviews-title .italic-accent {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--target-red);
+    }
+
+    .reviews-rating {
+      font-size: 13px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .stars {
+      color: var(--target-red);
+      letter-spacing: 2px;
+      font-size: 13px;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .review-card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .review-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .review-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--target-red);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .review-author-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-black);
+    }
+
+    .verified-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--verified-emerald);
+    }
+
+    .review-location {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .review-stars {
+      color: var(--target-red);
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .review-body {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--ink-black);
+    }
+
+    /* Sticky Bottom Bar */
+    .sticky-footer {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--target-red);
+      padding: 14px 20px calc(14px + env(safe-area-inset-bottom));
+      z-index: 50;
+      border-top: 1px solid var(--target-red-dark);
+    }
+
+    .cta-sticky {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      height: 50px;
+      background-color: #FFFFFF;
+      color: var(--target-red);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border-radius: 10px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .cta-sticky:active {
+      background-color: #F5F5F5;
+      transform: scale(0.99);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="brand-header">
+    <div class="brand-wordmark">TARGET</div>
+    <div class="brand-sub">MINNEAPOLIS, MN &middot; 1962</div>
+  </header>
+
+  <!-- Hero & Digital Card -->
+  <section class="hero">
+    <div class="divider-ornament" aria-hidden="true">
+      <span class="line"></span>
+      <span class="diamond"></span>
+      <span class="line"></span>
+    </div>
+
+    <h1 class="hero-title">
+      Target<br />
+      <span class="italic-accent">Rewards</span><br />
+      Program
+    </h1>
+
+    <p class="hero-subtitle">
+      Claim your <strong>$500 Target reward</strong>
+    </p>
+
+    <div class="reward-card" role="img" aria-label="Target Digital Reward Card valued at $500.00">
+      <div class="card-top">
+        <span class="card-brand">TARGET</span>
+        <span class="card-badge">DIGITAL<br />REWARD</span>
+      </div>
+      <div class="card-bottom">
+        <div>
+          <div class="card-value-label">REWARD VALUE</div>
+          <div class="card-amount">
+            <span class="currency">$</span>
+            <span class="whole">500</span>
+            <span class="cents">.00</span>
+          </div>
+        </div>
+        <span class="card-sparkle" aria-hidden="true">&#10022;</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="steps-section">
+    <div class="step-list">
+      <div class="step-card">
+        <div class="step-number">1</div>
+        <div class="step-text">Click "Claim Now"</div>
+      </div>
+      <div class="step-card">
+        <div class="step-number">2</div>
+        <div class="step-text">Enter your email and basic info</div>
+      </div>
+      <div class="step-card">
+        <div class="step-number">3</div>
+        <div class="step-text">Complete 3-4 recommended deals</div>
+      </div>
+      <div class="step-card">
+        <div class="step-number">4</div>
+        <div class="step-text">Enjoy your $500 Target reward</div>
+      </div>
+    </div>
+
+    <a href="https://giftclick.org/?offer_id=4389&aff_id=187009" class="cta-primary">
+      CLAIM NOW <span>&rarr;</span>
+    </a>
+  </section>
+
+  <!-- Member Vouches -->
+  <section class="reviews-section">
+    <div class="reviews-header">
+      <div class="reviews-kicker">MEMBER VOUCHES</div>
+      <h2 class="reviews-title">What <span class="italic-accent">Members</span> Say</h2>
+      <div class="reviews-rating">
+        <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <span>4.9 &middot; 12,438 reviews</span>
+      </div>
+    </div>
+
+    <div class="review-list">
+      <article class="review-card">
+        <div class="review-meta">
+          <div class="review-avatar">J</div>
+          <div>
+            <div class="review-author-row">
+              <span>Jasmine R.</span>
+              <span class="verified-badge">&check; Verified</span>
+            </div>
+            <div class="review-location">Minneapolis, MN &middot; 3 days ago</div>
+          </div>
+        </div>
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-body">
+          Had my eye on a new espresso machine and home decor for months. Did the steps after work, code hit my email same night. Picked everything up at Target that weekend.
+        </p>
+      </article>
+
+      <article class="review-card">
+        <div class="review-meta">
+          <div class="review-avatar">M</div>
+          <div>
+            <div class="review-author-row">
+              <span>Maya K.</span>
+              <span class="verified-badge">&check; Verified</span>
+            </div>
+            <div class="review-location">Austin, TX &middot; 1 week ago</div>
+          </div>
+        </div>
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-body">
+          Honestly didn't believe it til the email came through. Used mine on beauty essentials, kids' clothes, and a full grocery run &mdash; would do it again.
+        </p>
+      </article>
+
+      <article class="review-card">
+        <div class="review-meta">
+          <div class="review-avatar">A</div>
+          <div>
+            <div class="review-author-row">
+              <span>Ashley T.</span>
+              <span class="verified-badge">&check; Verified</span>
+            </div>
+            <div class="review-location">Denver, CO &middot; 2 weeks ago</div>
+          </div>
+        </div>
+        <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="review-body">
+          Took maybe ten minutes. Covered my Target Circle Week cart including new kitchen appliances and bedding. Easiest thing I've ever done.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Sticky Bottom Bar -->
+  <footer class="sticky-footer">
+    <a href="https://giftclick.org/?offer_id=4389&aff_id=187009" class="cta-sticky">
+      CLAIM NOW <span>&rarr;</span>
+    </a>
+  </footer>
+
+</body>
+</html>
